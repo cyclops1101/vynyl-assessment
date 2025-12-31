@@ -1,59 +1,250 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Product Catalogue - Laravel Filament
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A simple product catalogue application built with Laravel Filament and Sail for containerized development. This application manages products and categories with a many-to-one relationship.
 
-## About Laravel
+## Tech Stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+-   **Laravel** - PHP framework
+-   **Laravel Sail** - Docker development environment
+-   **Filament** - Admin panel and CRUD interface
+-   **MySQL** - Database (via Sail)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Prerequisites
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+-   Docker Desktop installed and running
+-   Git
+-   Composer (optional, Sail can run composer commands)
 
-## Learning Laravel
+## Getting Started
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 1. Clone the Repository
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+git clone <repository-url>
+cd vynyl-assessment
+```
 
-## Laravel Sponsors
+### 2. Install Dependencies
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+composer install
+```
 
-### Premium Partners
+Or if you don't have Composer installed locally:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+docker run --rm \
+    -u "$(id -u):$(id -g)" \
+    -v "$(pwd):/var/www/html" \
+    -w /var/www/html \
+    laravelsail/php83-composer:latest \
+    composer install --ignore-platform-reqs
+```
 
-## Contributing
+### 3. Set Up Environment
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+cp .env.example .env
+```
 
-## Code of Conduct
+### 4. Start Sail
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+./vendor/bin/sail up -d
+```
 
-## Security Vulnerabilities
+Or create an alias for convenience:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+alias sail='./vendor/bin/sail'
+sail up -d
+```
+
+### 5. Generate Application Key
+
+```bash
+sail artisan key:generate
+```
+
+### 6. Run Migrations
+
+```bash
+sail artisan migrate
+```
+
+### 7. Seed the Database
+
+```bash
+sail artisan db:seed
+```
+
+This will create sample categories and products with realistic test data.
+
+### 8. Create a Filament Admin User (Optional)
+
+If dev auto-login is disabled, create an admin user:
+
+```bash
+sail artisan make:filament-user
+```
+
+Follow the prompts to enter your name, email, and password.
+
+## Accessing the Application
+
+### Admin Panel
+
+Visit: `http://localhost/admin`
+
+If dev auto-login is enabled, you'll be automatically logged in. Otherwise, use the credentials you created in step 8.
+
+## Features
+
+### Product Management
+
+-   Create, read, update, and delete products
+-   Fields: Title, Description, Price, Stock, Brand, SKU, Weight
+-   Associate products with categories
+-   Search by title, SKU, and description
+-   Sortable columns for price and other fields
+-   Pagination (10, 30, or 50 items per page)
+
+### Category Management
+
+-   Create, read, update, and delete categories
+-   Manage products within categories via relation manager
+-   Products are preserved when categories are deleted (category_id set to null)
+
+### Table Features
+
+-   Searchable fields: title, SKU, description
+-   Toggleable columns: description, created_at, updated_at
+-   Price displayed with currency formatting
+-   Bulk delete actions
+
+## Database Schema
+
+### Categories Table
+
+-   `id` - Primary key
+-   `title` - Category title (unique)
+-   `timestamps` - Created/updated timestamps
+
+### Products Table
+
+-   `id` - Primary key
+-   `category_id` - Foreign key (nullable, references categories)
+-   `title` - Product title
+-   `description` - Product description
+-   `price` - Decimal(8,2)
+-   `stock` - Unsigned integer
+-   `brand` - Brand name
+-   `sku` - Stock keeping unit (unique)
+-   `weight` - Decimal(8,2)
+-   `timestamps` - Created/updated timestamps
+
+## Development Commands
+
+### Stop Sail
+
+```bash
+sail down
+```
+
+### Run Migrations
+
+```bash
+sail artisan migrate
+```
+
+### Rollback Migrations
+
+```bash
+sail artisan migrate:rollback
+```
+
+### Fresh Migration with Seed
+
+```bash
+sail artisan migrate:fresh --seed
+```
+
+### Clear Cache
+
+```bash
+sail artisan cache:clear
+sail artisan config:clear
+sail artisan view:clear
+```
+
+### Run Tests
+
+```bash
+sail artisan test
+```
+
+### Access MySQL
+
+```bash
+sail mysql
+```
+
+### View Logs
+
+```bash
+sail logs
+```
+
+## Project Structure
+
+```
+app/
+├── Models/
+│   ├── Category.php        # Category model with hasMany relationship
+│   └── Product.php         # Product model with belongsTo relationship
+├── Filament/
+│   └── Resources/
+│       ├── CategoryResource.php
+│       └── ProductResource.php
+database/
+├── factories/
+│   ├── CategoryFactory.php
+│   └── ProductFactory.php
+├── migrations/
+│   ├── *_create_categories_table.php
+│   └── *_create_products_table.php
+└── seeders/
+    └── DatabaseSeeder.php
+```
+
+## Troubleshooting
+
+### Sail command not found
+
+Make sure you're using the full path or create an alias:
+
+```bash
+alias sail='./vendor/bin/sail'
+```
+
+### Port already in use
+
+If port 80 is already in use, update the `APP_PORT` in your `.env` file:
+
+```
+APP_PORT=8080
+```
+
+Then access the app at `http://localhost:8080`
+
+### Permission issues
+
+Make sure Docker has proper permissions. On Linux:
+
+```bash
+sudo chown -R $USER:$USER .
+```
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is for technical interview assessment purposes.
