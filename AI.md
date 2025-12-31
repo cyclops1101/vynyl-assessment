@@ -34,7 +34,7 @@ Building a simple product catalogue using Laravel Filament with Sail for contain
   - Each category can have many products
 
 ## Project Status
-**Status**: Database & Models Complete → Next: Filament Resources
+**Status**: Filament Resources Complete → Testing Phase
 
 ## Progress Tracking
 
@@ -44,6 +44,7 @@ Building a simple product catalogue using Laravel Filament with Sail for contain
 - [x] Sail running
 - [x] Filament installation
 - [x] Database configuration
+- [x] Dev auto-login configured
 
 ### Database & Models
 - [x] Create Categories migration
@@ -56,10 +57,11 @@ Building a simple product catalogue using Laravel Filament with Sail for contain
 - [x] Database seeder working
 
 ### Filament Resources
-- [ ] Create Category resource
-- [ ] Create Product resource
-- [ ] Configure category relationship in Product form
-- [ ] Set up table columns and filters
+- [x] Create Category resource
+- [x] Create Product resource
+- [x] Configure category relationship in Product form
+- [x] Set up table columns and filters
+- [x] Add relation manager for Products/Categories
 
 ### Testing & Refinement
 - [ ] Test CRUD operations for Categories
@@ -72,6 +74,12 @@ Building a simple product catalogue using Laravel Filament with Sail for contain
 - Filament will provide the admin interface for managing products and categories
 - Sample data shows category as string ("automotive") - needs Category table with relationship
 - Meta field (createdAt/updatedAt) from JSON maps to Laravel's timestamps
+- Dev auto-login implemented for faster development iteration
+- Relation manager added to manage products within category view (or vice versa)
+- **Foreign Key Strategy**: `category_id` uses `onDelete('set null')` instead of cascade
+  - Products are preserved when category is deleted
+  - Allows for uncategorized products
+  - Safer for production data integrity
 
 ## Advisory Notes
 
