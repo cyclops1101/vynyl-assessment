@@ -34,7 +34,7 @@ Building a simple product catalogue using Laravel Filament with Sail for contain
   - Each category can have many products
 
 ## Project Status
-**Status**: Installing Filament → Next: Model Scaffolding
+**Status**: Database & Models Complete → Next: Filament Resources
 
 ## Progress Tracking
 
@@ -42,15 +42,18 @@ Building a simple product catalogue using Laravel Filament with Sail for contain
 - [x] Laravel project initialization
 - [x] Sail installation and configuration
 - [x] Sail running
-- [ ] Filament installation (in progress)
-- [ ] Database configuration
+- [x] Filament installation
+- [x] Database configuration
 
 ### Database & Models
-- [ ] Create Categories migration
-- [ ] Create Products migration
-- [ ] Create Category model
-- [ ] Create Product model
-- [ ] Define relationships (Product belongsTo Category, Category hasMany Products)
+- [x] Create Categories migration
+- [x] Create Products migration
+- [x] Create Category model
+- [x] Create Product model
+- [x] Define relationships (Product belongsTo Category, Category hasMany Products)
+- [x] Create CategoryFactory
+- [x] Create ProductFactory
+- [x] Database seeder working
 
 ### Filament Resources
 - [ ] Create Category resource

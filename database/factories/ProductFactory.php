@@ -17,7 +17,13 @@ class ProductFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'title' => fake()->name(),
+            'description' => fake()->paragraph(),
+            'price' => fake()->randomFloat(2),
+            'weight' => fake()->randomFloat(2),
+            'stock' => fake()->randomNumber(),
+            'brand' => fake()->name(),
+            'sku' => fake()->uuid(),
         ];
     }
 }
