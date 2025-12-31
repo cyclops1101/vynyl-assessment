@@ -19,19 +19,14 @@ class ProductsTable
                 TextColumn::make('price')
                     ->money()
                     ->sortable(),
-                TextColumn::make('stock')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('brand')
-                    ->searchable(),
+                TextColumn::make('brand'),
                 TextColumn::make('sku')
                     ->label('SKU')
                     ->searchable(),
-                TextColumn::make('weight')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('category.title')
-                    ->searchable(),
+                TextColumn::make('category.title'),
+                TextColumn::make('description')
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -41,6 +36,8 @@ class ProductsTable
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->defaultPaginationPageOption(30)
+            ->paginationPageOptions([10, 30, 50])
             ->filters([
                 //
             ])
